@@ -3,9 +3,10 @@ import type { Translations } from './types';
 export const zh: Translations = {
   axis: { cheap: '继续用便宜的', strong: '换强的' },
   meta: {
-    title: 'Shift Router — 每条消息都用对的模型',
+    title: 'Shift Router — pi-coding-agent 与 DeepSeek Harness 双层模型路由',
     description:
-      '给 pi-coding-agent 和 DeepSeek Harness 用的模型路由。一个小模型读一遍你的消息，决定这轮用便宜快的还是用强的，所以贵的那个只接真正需要的活。某个服务商挂了，下一个接上；碰上大活，强模型先做规划，再拆给几个便宜的去做。',
+      '按期望成本将每轮对话自动分配给低价快模型或旗舰模型。支持多服务商 429 与余额不足故障转移、决策模型裁判（Beta）及子代理任务编排，MIT 零依赖开源。',
+    ogImageAlt: 'Shift Router — pi-coding-agent 与 DeepSeek Harness 双层 LLM 模型路由',
     keywords:
       'shift router, pi shift router, dsh shift router, 模型路由, llm router, ai 编程, 省钱, 降低 ai 成本, 快慢分层, 期望成本路由, 档位预设, 决策模型裁判, 任务编排, provider 故障转移, deepseek, openrouter, pi 扩展, deepseek harness',
   },
@@ -14,11 +15,14 @@ export const zh: Translations = {
     howItWorks: '工作原理',
     useCases: '使用场景',
     models: '模型选择',
+    dsh: 'DeepSeek Harness',
     faq: '常见问题',
     github: 'GitHub',
     languageLabel: '语言',
     enLabel: 'English',
     zhLabel: '中文',
+    homeAriaLabel: 'Shift Router 首页',
+    openMenuLabel: '打开菜单',
   },
   hero: {
     badge: 'pi-coding-agent 与 DeepSeek Harness 都能用',
@@ -30,6 +34,8 @@ export const zh: Translations = {
     ctaPrimary: '快速上手',
     ctaSecondary: 'pi-shift-router（GitHub）',
     ctaTertiary: 'dsh-shift-router（GitHub）',
+    newTabSuffix: '将在新标签页打开',
+    scrollHint: '继续了解',
     terminal: {
       title: 'pi-shift-router — 在 pi 中',
       subtitle: '状态栏 · 提示 · 自动',
@@ -37,10 +43,12 @@ export const zh: Translations = {
       statusModel: 'deepseek-flash',
       statusTier: '档位',
       statusTierValue: 'fast',
+      smartTierValue: 'smart',
       statusModeLabel: '模式',
       statusMode: 'auto',
       judgeLabel: 'judge',
       judgeValue: '🧭 judging…',
+      judgeDoneValue: '✓ smart',
       windowLabel: '预设',
       windowValue: 'default',
       logLines: [
@@ -79,7 +87,11 @@ export const zh: Translations = {
         edition: 'for DeepSeek Harness',
         desc: '作为插件装上，然后到设置里配，或者跑 /router config。',
         highlights: ['自己不带任何依赖', 'GUI 配置卡片 + 命令行实时改', '443 个测试 · 免凭据 e2e'],
-        links: [{ label: 'GitHub', href: 'https://github.com/green-dalii/dsh-shift-router' }],
+        links: [
+          { label: '完整指南', href: '/zh/deepseek-harness/' },
+          { label: 'GitHub', href: 'https://github.com/green-dalii/dsh-shift-router' },
+          { label: 'npm', href: 'https://www.npmjs.com/package/dsh-shift-router' },
+        ],
       },
     ],
     note: '两个仓库各自发版，DeepSeek Harness 这边可能会慢一个版本。',
@@ -114,7 +126,7 @@ export const zh: Translations = {
             ],
             link: {
               label: '查看推荐配对',
-              href: '/zh/models',
+              href: '/zh/models/',
             },
           },
           {
@@ -153,6 +165,10 @@ export const zh: Translations = {
               { label: '强的那个', desc: '一个前沿模型，干要紧的活' },
               { label: '可以放多个', desc: '每一边放 2–3 个，某个被限流的时候另一个接上' },
             ],
+            link: {
+              label: '查看 DeepSeek Harness 完整指南',
+              href: '/zh/deepseek-harness/',
+            },
           },
           {
             title: '看它跑起来',
@@ -172,6 +188,9 @@ export const zh: Translations = {
     label: '工作原理',
     title: '你大部分的活不需要强模型。',
     subtitle: '便宜和强的之间价差能到 4 倍到 50 倍。所以强的只接真正需要的活。',
+    decisionCaption: '门槛设在 θ = 0.33：有约三分之一把握需要强模型就立刻升级。',
+    compareHint: '拖动对比',
+    compareAriaLabel: 'Fast 与 Smart 档位 — 拖动对比',
     intro:
       '简单活送去强模型，浪费的是一次价差。难的活留在便宜模型上，代价大得多：得重发一遍，最后还是得为强模型付钱，再加上你发现问题搭进去的那个下午。所以它有意识地偏向贵的一侧 —— 大约三条消息里有一条，就够格用强的。再往下，它宁可什么都不改，也不猜。',
     valueProps: [
@@ -217,7 +236,7 @@ export const zh: Translations = {
     window: {
       label: '门槛',
       title: '就一个旋钮',
-      desc: '就 R 这一个数，默认 3，门槛约是三条里有一条。调高更省，调低更放开。也可以直接用预设：/router eco、/router default、/router sport。',
+      desc: '就 R 这一个数，默认 3，对应门槛 θ ≈ 0.33。调低更省，调高更放开。也可以直接用预设：/router eco、/router default、/router sport。',
       code: 'economics: { reworkPenalty: 3, downgradeMemory: 2 }',
     },
     fallback: {
@@ -298,12 +317,16 @@ export const zh: Translations = {
     ],
     cta: {
       label: '看看推荐配对',
-      href: '/zh/models',
+      href: '/zh/models/',
     },
   },
   modelsPage: {
+    metaTitle: 'pi-coding-agent 与 DeepSeek Harness 推荐模型配对 — Shift Router',
+    metaDescription: '按编码订阅套餐、本地显存量化模型、同厂商上下档位与跨服务商混合策略，挑选最适合 Fast 与 Smart 的双层模型配对方案。',
     label: '模型选择',
     title: '怎么挑这两个模型',
+    tableSetup: '方案',
+    bestForLabel: '适合',
     intro: '两条规则，pi 和 DeepSeek Harness 都适用。Fast 这一档：挑你手头性价比最好的那个，别挑最便宜的 —— 默认情况下裁判也跑在它上面，它的判断力是你买到的东西的一部分。Smart 这一档：留在云端前沿模型；本地在 80 GB 显存左右以下很难受，就算有 96 GB，包月套餐通常还是更划算。这里有个刻意的选择：我们列的是档位名（Flash、Luna、Haiku、K3），不是会过期的具体型号。型号每次发版都变，档位名不变。装好之后跑 /model，看看你现在有的是哪一个。',
     patterns: [
       {
@@ -368,12 +391,16 @@ export const zh: Translations = {
         bestFor: '两边都选最强的，不管谁家卖。',
       },
     ],
-    note: '还有一条要求：裁判需要一个支持 JSON 模式的接口。现在的 Flash 类都支持（Qwen 3.5+、Gemma 4、MiMo V2.x）。裁判放本地的话，每轮会多花大约 0.5 到 2 秒。一个不错的起点是：Fast 放本地，Smart 放云端，裁判用那个你最信得过的 Smart 模型。型号和价格每个月都在动 —— 上游文档用 `curl -s https://models.dev/api.json | jq` 跟，完整目录在 models.dev。',
+    noteBeforeCode: '还有一条要求：裁判需要一个支持 JSON 模式的接口。现在的 Flash 类都支持（Qwen 3.5+、Gemma 4、MiMo V2.x）。裁判放本地的话，每轮会多花大约 0.5 到 2 秒。一个不错的起点是：Fast 放本地，Smart 放云端，裁判用那个你最信得过的 Smart 模型。型号和价格每个月都在动 —— 上游文档用 ',
+    noteCode: 'curl -s https://models.dev/api.json | jq',
+    noteAfterCode: ' 跟踪，完整目录在 models.dev。',
   },
   faq: {
     label: '常见问题',
     title: '几个你可能想问的',
     subtitle: '简短回答。',
+    countLabel: '个问题',
+    counterNote: '按第一次接触时的提问顺序排列。',
     items: [
       {
         q: '试一下安全吗？',
@@ -401,7 +428,7 @@ export const zh: Translations = {
       },
       {
         q: '我能控制它吗？',
-        a: '三个层面。看：/router status 会告诉你当前用的模型、上一次判断和理由、两边各有谁在暂停、两边各花了多少，以及全跑强的会花多少。调：R 决定它有多舍得，默认 3 —— 调高更省（日常活多用 2，架构活多用 5），也可以用 /router eco、default、sport 三个预设。接管：/route-force 锁定档位或具体模型，/route-force auto 清除，/router off 则彻底交还给你。',
+        a: '三个层面。看：/router status 会告诉你当前用的模型、上一次判断和理由、两边各有谁在暂停、两边各花了多少，以及全跑强的会花多少。调：R 决定它有多舍得，默认 3 —— 调低更省，调高更偏向强模型（日常活多用 2，架构活多用 5），也可以用 /router eco、default、sport 三个预设。接管：/route-force 锁定档位或具体模型，/route-force auto 清除，/router off 则彻底交还给你。',
       },
       {
         q: '和其他方案比有什么不一样？',
@@ -416,6 +443,7 @@ export const zh: Translations = {
   footer: {
     brand: 'Shift Router',
     tagline: 'MIT 开源。随便读、随便改、随便用。',
+    bottomTagline: 'shift-router · 同一套思路，两个版本',
     copyrightParts: {
       prefix: 'MIT 开源 · 由 ',
       author: { name: 'green-dalii', url: 'https://github.com/green-dalii' },
@@ -427,6 +455,8 @@ export const zh: Translations = {
         links: [
           { label: '快速上手', href: '#quick-start' },
           { label: '工作原理', href: '#how-it-works' },
+          { label: '模型配对指南', href: '/zh/models/' },
+          { label: 'DeepSeek Harness', href: '/zh/deepseek-harness/' },
           { label: '常见问题', href: '#faq' },
         ],
       },
@@ -436,6 +466,7 @@ export const zh: Translations = {
           { label: 'pi-shift-router（GitHub）', href: 'https://github.com/green-dalii/pi-shift-router' },
           { label: 'pi-shift-router（npm）', href: 'https://www.npmjs.com/package/pi-shift-router' },
           { label: 'dsh-shift-router（GitHub）', href: 'https://github.com/green-dalii/dsh-shift-router' },
+          { label: 'dsh-shift-router（npm）', href: 'https://www.npmjs.com/package/dsh-shift-router' },
           { label: 'Issues', href: 'https://github.com/green-dalii/pi-shift-router/issues' },
           { label: 'Discussions', href: 'https://github.com/green-dalii/pi-shift-router/discussions' },
         ],

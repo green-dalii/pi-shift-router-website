@@ -71,7 +71,7 @@ const smart = t.models.smart;
       max="92"
       value="50"
       step="1"
-      aria-label={`${fast.tier} / ${smart.tier} — drag to compare`}
+      aria-label={t.models.compareAriaLabel}
     />
 
     <div class="cmp-handle" data-cmp-handle aria-hidden="true">
@@ -89,7 +89,7 @@ const smart = t.models.smart;
       <TierIcon tier="fast" size={14} />
       {fast.tier}
     </span>
-    <span class="cmp-legend-hint">drag</span>
+    <span class="cmp-legend-hint">{t.models.compareHint}</span>
     <span class="cmp-legend-side cmp-legend-side--smart">
       {smart.tier}
       <TierIcon tier="smart" size={14} />

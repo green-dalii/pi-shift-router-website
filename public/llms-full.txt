@@ -24,26 +24,27 @@ flowchart TD
     Input["User sends a message"]
     Input --> Hook["before_agent_start fires"]
     Hook --> Enabled{"Router enabled?"}
-    Enabled -->|No| Skip["pi uses default model"]
-    Enabled -->|Yes| Judge["LLM Judge (Fast tier's model, JSON mode)"]
-    Judge --> Fail{"Judge OK?"}
-    Fail -->|No| Fallback["Hold position — stay on current tier"]
-    Fail -->|Yes| Decide
-    Decide{"Classified as?"}
-    Decide -->|Smart & on Fast| Upgrade["UPGRADE → Smart model (immediate)"]
-    Decide -->|Fast & on Smart| Trend["Check sliding window"]
-    Decide -->|Same as current| Stay["STAY — no switch"]
-    Trend --> Stable{"Fast ≥60% of last 5?"}
-    Stable -->|Yes| Down["DOWNGRADE → Fast model"]
-    Stable -->|No| Stay
-    Upgrade & Down --> Failover["On 429/5xx: mark cooldown + switch to next healthy model in tier"]
+    Enabled -->|No| Skip["Host uses default model"]
+    Enabled -->|Yes| Judge["Judge call (fast-chain / custom / decision model)"]
+    Judge --> Ladder{"Verdict OK?"}
+    Ladder -->|No| Fallback["Walk ladder: next judge → LLM judge → no routing (hold, never guess)"]
+    Ladder -->|Yes| Conf{"Confidence ≥ minConfidence (0.5)?"}
+    Conf -->|No| Stay["HOLD — keep current tier"]
+    Conf -->|Yes| EV{"pSmart ≥ θ (1 / reworkPenalty, default 0.33)?"}
+    EV -->|Yes & on Fast| Upgrade["UPGRADE → Smart tier (immediate)"]
+    EV -->|No & on Smart| Streak{"downgradeMemory (default 2) consecutive fast turns & cache cold?"}
+    EV -->|Same as current| Stay
+    Streak -->|Yes| Down["DOWNGRADE → Fast tier"]
+    Streak -->|No| Stay
+    Upgrade & Down --> Failover["On 429/402/5xx: exponential-backoff cooldown + switch to next healthy model in same tier"]
     Failover & Stay --> Done["Agent processes with selected model"]
 ```
 
 Three properties that matter:
 
-- **Upgrades are immediate** (Fast → Smart). Quality first.
-- **Downgrades need sustained trend** (≥60% of last 5 turns are Fast). Cache protection.
+- **Upgrades are immediate** (Fast → Smart whenever `pSmart ≥ θ`). Quality first.
+- **Downgrades wait for confirmation** (`downgradeMemory`, default `2` consecutive decisive fast turns, plus cache-aware protection when both tiers share a provider).
+- **Low confidence or judge outages never guess.** Verdicts below `minConfidence` (`0.5`) hold position; failed judges walk the availability ladder down to no routing at all.
 - **One classification per turn.** No thrashing during tool calls.
 
 **JSON-mode enforcement**: OpenAI-compatible APIs use `response_format: { type: "json_object" }`; Anthropic uses assistant prefill `{` to force JSON-start output. While the Judge is in flight, the status bar shows `🧭 judging…`.
@@ -219,6 +220,6 @@ Yes — `/router status` reports cost telemetry: per-tier spend (USD + calls) an
 
 ## Licensing
 
-- **Author & License** — shift-router family by [green-dalii](https://github.com/green-dalii): pi-shift-router + dsh-shift-router, both licensed under [MIT](LICENSE) © 2026.
+- **Author & License** — shift-router family by [green-dalii](https://github.com/green-dalii): [pi-shift-router](https://github.com/green-dalii/pi-shift-router) ([npm](https://www.npmjs.com/package/pi-shift-router)) + [dsh-shift-router](https://github.com/green-dalii/dsh-shift-router) ([npm](https://www.npmjs.com/package/dsh-shift-router)), both licensed under [MIT](https://github.com/green-dalii/pi-shift-router/blob/main/LICENSE) © 2026.
 - **Direct alternatives** — [OpenRouter Auto Router](https://openrouter.ai/docs/features/auto-router) (zero-config, market-driven, optimizes for quality rather than your bill) and [Cloudflare AI Gateway Dynamic Routing](https://developers.cloudflare.com/ai-gateway/features/dynamic-routing/) (versioned flows with quotas and fallbacks, but it sees requests rather than tasks). For pi-internal routing: [@tenchi4u/pi-bifrost](https://pi.dev/packages/@tenchi4u/pi-bifrost?name=router&type=extension) (7-step rules + history heuristics, 4 tiers, saves subscription quota) and [pi-smart-router](https://pi.dev/packages/pi-smart-router?name=router&type=extension) (12-step local pipeline, no LLM, local tier, formula-based cost estimate). **Different category** — [CC-Switch](https://github.com/farion1231/cc-switch) is a desktop app for manually switching provider configs between sessions — it can coexist with per-turn routing.
 - **Related project** — [dsh-shift-router](https://github.com/green-dalii/dsh-shift-router), the DeepSeek Harness adaptation of pi-shift-router.

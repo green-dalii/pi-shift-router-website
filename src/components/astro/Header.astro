@@ -1,5 +1,5 @@
 ---
-import { getTranslations, swapLocalePrefix, type Locale } from '../../content/locales';
+import { getTranslations, localeBcp47, swapLocalePrefix, type Locale } from '../../content/locales';
 
 interface Props {
   locale: Locale;
@@ -12,7 +12,7 @@ const t = getTranslations(locale);
 const githubUrl = 'https://github.com/green-dalii/pi-shift-router';
 
 // Anchor links only exist on the landing page. When on any other page
-// (e.g. /models), prefix them with the home path so they navigate back
+// (e.g. /models/), prefix them with the home path so they navigate back
 // to the landing page first, then scroll to the section.
 const homePath = locale === 'zh' ? '/zh/' : '/';
 const isHome = pathname === homePath || pathname === homePath.replace(/\/$/, '') || pathname === '/';
@@ -21,18 +21,20 @@ const navItems = [
   { key: 'quick-start', label: t.nav.quickStart, href: isHome ? '#quick-start' : `${homePath}#quick-start` },
   { key: 'how-it-works', label: t.nav.howItWorks, href: isHome ? '#how-it-works' : `${homePath}#how-it-works` },
   { key: 'use-cases', label: t.nav.useCases, href: isHome ? '#use-cases' : `${homePath}#use-cases` },
-  { key: 'models', label: t.nav.models, href: locale === 'zh' ? '/zh/models' : '/models' },
+  { key: 'models', label: t.nav.models, href: locale === 'zh' ? '/zh/models/' : '/models/' },
+  { key: 'dsh', label: t.nav.dsh, href: locale === 'zh' ? '/zh/deepseek-harness/' : '/deepseek-harness/' },
   { key: 'faq', label: t.nav.faq, href: isHome ? '#faq' : `${homePath}#faq` },
 ] as const;
 
 const otherLocale: Locale = locale === 'en' ? 'zh' : 'en';
+const otherLocaleBcp47 = localeBcp47(otherLocale);
 const otherLocaleHref = swapLocalePrefix(pathname, otherLocale);
 const otherLocaleLabel = otherLocale === 'zh' ? t.nav.zhLabel : t.nav.enLabel;
 ---
 
 <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-canvas/85 backdrop-blur-md border-b border-ink/5 transition-all">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16">
-    <a href={locale === 'zh' ? '/zh/' : '/'} class="flex items-center gap-2.5 group" aria-label="Home">
+    <a href={locale === 'zh' ? '/zh/' : '/'} class="flex items-center gap-2.5 group" aria-label={t.nav.homeAriaLabel}>
       <span class="w-8 h-8 rounded-lg bg-ink flex items-center justify-center" aria-hidden="true">
         <svg viewBox="0 0 64 64" class="w-5 h-5">
           <path d="M18 22h28M18 32h20M18 42h28" stroke="#9fe870" stroke-width="5" stroke-linecap="round"/>
@@ -44,22 +46,26 @@ const otherLocaleLabel = otherLocale === 'zh' ? t.nav.zhLabel : t.nav.enLabel;
       </span>
     </a>
 
-    <nav class="hidden md:flex items-center gap-1">
-      {navItems.map((item) => (
-        <a
-          href={item.href}
-          class="px-3 py-1.5 text-sm font-semibold text-ink/70 hover:text-ink transition-colors rounded-md hover:bg-canvas-soft"
-        >
-          {item.label}
-        </a>
-      ))}
+    <nav class="hidden lg:flex items-center gap-1">
+      {navItems.map((item) => {
+        const isActive = !item.href.includes('#') && pathname === item.href;
+        return (
+          <a
+            href={item.href}
+            aria-current={isActive ? 'page' : undefined}
+            class={`px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors rounded-md ${isActive ? 'text-ink bg-canvas-soft' : 'text-ink/70 hover:text-ink hover:bg-canvas-soft'}`}
+          >
+            {item.label}
+          </a>
+        );
+      })}
 
       <div class="w-px h-5 bg-ink/10 mx-2"></div>
 
       <!-- Language switcher -->
       <a
         href={otherLocaleHref}
-        hreflang={otherLocale}
+        hreflang={otherLocaleBcp47}
         class="px-2.5 py-1.5 text-xs font-mono text-ink/60 hover:text-ink border border-ink/10 rounded-full hover:border-ink/25 transition-all inline-flex items-center gap-1.5"
         aria-label={`${t.nav.languageLabel}: ${otherLocaleLabel}`}
       >
@@ -79,14 +85,14 @@ const otherLocaleLabel = otherLocale === 'zh' ? t.nav.zhLabel : t.nav.enLabel;
     </nav>
 
     <!-- Mobile hamburger -->
-    <button id="mobile-btn" class="md:hidden p-2 text-ink" aria-label="Open menu" aria-expanded="false">
+    <button id="mobile-btn" class="lg:hidden p-2 text-ink" aria-label={t.nav.openMenuLabel} aria-expanded="false">
       <svg id="icon-menu" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
       <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
     </button>
   </div>
 
   <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden md:hidden bg-canvas/95 backdrop-blur-md border-b border-ink/5 px-5 sm:px-8 pb-5">
+  <div id="mobile-menu" class="hidden lg:hidden bg-canvas/95 backdrop-blur-md border-b border-ink/5 px-5 sm:px-8 pb-5">
     {navItems.map((item) => (
       <a
         href={item.href}
@@ -98,7 +104,7 @@ const otherLocaleLabel = otherLocale === 'zh' ? t.nav.zhLabel : t.nav.enLabel;
     <div class="flex items-center justify-between gap-3 mt-4 pt-3">
       <a
         href={otherLocaleHref}
-        hreflang={otherLocale}
+        hreflang={otherLocaleBcp47}
         class="px-3 py-2 text-xs font-mono text-ink/70 border border-ink/10 rounded-pill inline-flex items-center gap-1.5"
       >
         <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>

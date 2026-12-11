@@ -1,5 +1,5 @@
 ---
-import { getTranslations, swapLocalePrefix, type Locale } from '../../content/locales';
+import { getTranslations, localeBcp47, swapLocalePrefix, type Locale } from '../../content/locales';
 
 interface Props {
   locale: Locale;
@@ -10,6 +10,7 @@ const { locale, pathname = '/' } = Astro.props;
 const t = getTranslations(locale);
 
 const otherLocale: Locale = locale === 'en' ? 'zh' : 'en';
+const otherLocaleBcp47 = localeBcp47(otherLocale);
 const otherLocaleHref = swapLocalePrefix(pathname, otherLocale);
 const otherLocaleLabel = otherLocale === 'zh' ? t.nav.zhLabel : t.nav.enLabel;
 
@@ -33,7 +34,7 @@ function resolveHref(href: string): string {
 
       <!-- Brand column -->
       <div class="sm:col-span-2 md:col-span-4">
-        <a href={locale === 'zh' ? '/zh/' : '/'} class="flex items-center gap-2.5 group" aria-label="Home">
+        <a href={locale === 'zh' ? '/zh/' : '/'} class="flex items-center gap-2.5 group" aria-label={t.nav.homeAriaLabel}>
           <span class="w-8 h-8 rounded-lg bg-canvas-soft/10 flex items-center justify-center border border-canvas-soft/15" aria-hidden="true">
             <svg viewBox="0 0 64 64" class="w-5 h-5">
               <path d="M18 22h28M18 32h20M18 42h28" stroke="#9fe870" stroke-width="5" stroke-linecap="round"/>
@@ -114,7 +115,7 @@ function resolveHref(href: string): string {
           <li>
             <a
               href={otherLocaleHref}
-              hreflang={otherLocale}
+              hreflang={otherLocaleBcp47}
               class="text-sm text-canvas-soft/75 hover:text-canvas transition-colors inline-flex items-center gap-1.5"
             >
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -127,7 +128,7 @@ function resolveHref(href: string): string {
 
     <div class="mt-10 pt-6 border-t border-canvas-soft/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-canvas-soft/75">
       <span>MIT License · pi v1.8.0 · dsh v0.7.5</span>
-      <span class="font-mono">shift-router · one idea, two editions</span>
+      <span class="font-mono">{t.footer.bottomTagline}</span>
     </div>
   </div>
 </footer>

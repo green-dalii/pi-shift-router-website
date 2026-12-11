@@ -27,8 +27,8 @@ const orch = t.models.orchestration;
     <!-- Counterweight: the mechanism itself. This is the section that explains
          the bar, so it is the bar that answers the heading. -->
     <SectionHeader label={t.models.label} title={t.models.title} subtitle={t.models.subtitle} class="mb-10 sm:mb-12">
-      <DecisionBar slot="counter" theta="0.33" left={t.axis.cheap} right={t.axis.strong} strongPct={33}
-        caption="One message in three clears the bar. Below it, nothing changes." />
+      <DecisionBar slot="counter" theta="0.33" left={t.axis.cheap} right={t.axis.strong} strongPct={67}
+        caption={t.models.decisionCaption} />
     </SectionHeader>
 
     <!-- The philosophy: plain-language explanation -->
@@ -128,12 +128,3 @@ const orch = t.models.orchestration;
   </div>
 </section>
 
-<style>
-  .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    animation: fade-slide 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  .reveal[data-delay="0"] { animation-delay: 0.05s; }
-  .reveal[data-delay="2"] { animation-delay: 0.18s; }
-</style>

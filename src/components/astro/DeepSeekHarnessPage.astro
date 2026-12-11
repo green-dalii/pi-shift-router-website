@@ -1,0 +1,588 @@
+---
+import { getDshTranslations } from '../../content/locales/dsh';
+import { type Locale } from '../../content/locales';
+import SectionHeader from './SectionHeader.astro';
+import TerminalWindow from './TerminalWindow.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = getDshTranslations(locale);
+const homeHref = locale === 'zh' ? '/zh/' : '/';
+const modelsHref = locale === 'zh' ? '/zh/models/' : '/models/';
+const githubUrl = 'https://github.com/green-dalii/dsh-shift-router';
+const npmUrl = 'https://www.npmjs.com/package/dsh-shift-router';
+
+const toneClasses: Record<'fast' | 'meta' | 'smart' | 'warn' | 'worker', { badge: string; text: string }> = {
+  fast: { badge: 'bg-canvas-soft/15 text-canvas-soft', text: 'text-canvas-soft/85' },
+  meta: { badge: 'bg-primary/15 text-primary', text: 'text-canvas-soft/88' },
+  smart: { badge: 'bg-primary text-ink', text: 'text-primary' },
+  warn: { badge: 'bg-accent-orange/20 text-accent-orange', text: 'text-accent-orange' },
+  worker: { badge: 'bg-accent-cyan/20 text-accent-cyan', text: 'text-canvas-soft/90' },
+};
+---
+
+<!-- Hero: rendered immediately at opacity 1 (no .reveal) for fast LCP -->
+<section class="relative pt-16 sm:pt-24 pb-16 sm:pb-20 bg-canvas-soft overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none opacity-[0.35]" aria-hidden="true">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="dsh-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#0e0f0c" stroke-width="0.5" opacity="0.06" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#dsh-grid)" />
+    </svg>
+  </div>
+
+  <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+    <nav aria-label={d.breadcrumbAriaLabel} class="mb-6">
+      <ol class="flex items-center gap-2 text-xs font-mono text-mute">
+        <li>
+          <a href={homeHref} class="hover:text-ink transition-colors">{d.breadcrumbHome}</a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-ink font-semibold">{d.breadcrumbCurrent}</li>
+      </ol>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-start">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-pill bg-canvas border border-ink/10 mb-6">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+          </span>
+          <span class="text-[11px] font-mono text-ink/75 tracking-wide">{d.badge}</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-ink tracking-tight leading-[1.04] text-[clamp(2.25rem,5vw,4rem)] balance">
+          {d.title}
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-body leading-relaxed max-w-2xl pretty">
+          {d.lead}
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 [&>a]:justify-center sm:[&>a]:justify-start [&>a]:w-full sm:[&>a]:w-auto">
+          <a href="#install" class="btn-primary">{d.ctaInstall}</a>
+          <a href={modelsHref} class="btn-tertiary">{d.ctaModels}</a>
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 text-sm font-semibold text-ink/80 hover:text-ink inline-flex items-center gap-1.5 transition-colors"
+            aria-label={`dsh-shift-router ${d.ctaGithub} — ${d.newTabSuffix}`}
+          >
+            {d.ctaGithub}
+            <svg class="w-3.5 h-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+          </a>
+          <a
+            href={npmUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 text-sm font-semibold text-ink/80 hover:text-ink inline-flex items-center gap-1.5 transition-colors"
+            aria-label={`dsh-shift-router ${d.ctaNpm} — ${d.newTabSuffix}`}
+          >
+            {d.ctaNpm}
+            <svg class="w-3.5 h-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 lg:pt-8">
+        <TerminalWindow title={d.heroTerminal.title} class="shadow-2xl shadow-ink/20 ring-1 ring-white/5">
+          <div class="px-5 py-3 border-b border-canvas-soft/10 text-[10px] font-mono uppercase tracking-[0.14em] text-canvas-soft/72">
+            {d.heroTerminal.subtitle}
+          </div>
+          <div class="px-5 py-4 space-y-2.5 text-[11.5px] leading-relaxed">
+            {d.heroTerminal.lines.map((line) => {
+              const cls = toneClasses[line.tone];
+              return (
+                <div class="flex items-start gap-2.5">
+                  <span class={`shrink-0 px-1.5 py-0.5 rounded text-[9.5px] font-bold tracking-wider ${cls.badge}`}>
+                    {line.tag}
+                  </span>
+                  <span class={cls.text}>{line.text}</span>
+                </div>
+              );
+            })}
+          </div>
+          <div class="px-5 py-3 border-t border-canvas-soft/10 text-[11px] font-sans text-canvas-soft/70 leading-snug">
+            {d.heroTerminal.caption}
+          </div>
+        </TerminalWindow>
+      </div>
+    </div>
+
+    <!-- In-page section jump strip -->
+    <nav aria-label={d.tocAriaLabel} class="mt-12 pt-6 border-t border-ink/10">
+      <ul class="flex flex-wrap gap-2">
+        {d.toc.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="inline-block px-3 py-1.5 rounded-pill bg-canvas border border-ink/10 text-xs font-mono text-ink/75 hover:text-ink hover:border-ink/35 transition-colors"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<!-- 01 · Install -->
+<section id="install" class="py-16 sm:py-20 bg-canvas">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <SectionHeader label={d.install.label} title={d.install.title} subtitle={d.install.subtitle}>
+      <dl slot="counter" class="kv-list">
+        {d.install.specs.map((spec) => (
+          <div class="kv-row">
+            <dt class="kv-key">{spec.key}</dt>
+            <dd class="kv-val">{spec.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </SectionHeader>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      {d.install.methods.map((method, idx) => (
+        <article class="card-sage border border-ink/10 p-6 sm:p-7 flex flex-col h-full reveal" data-delay={idx}>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <h3 class="text-lg font-extrabold text-ink tracking-tight">{method.title}</h3>
+            <span class={`text-[10px] font-mono uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-pill shrink-0 ${idx === 0 ? 'bg-deep text-primary' : 'bg-canvas text-body border border-ink/10'}`}>
+              {method.badge}
+            </span>
+          </div>
+          <p class="text-body-sm text-body leading-relaxed mb-5">{method.summary}</p>
+          <TerminalWindow title={method.terminalTitle} class="mt-auto">
+            <pre class="px-4 py-3.5 text-[12px] leading-relaxed overflow-x-auto text-canvas-soft">{method.commands.map((c) => `$ ${c}`).join('\n')}</pre>
+          </TerminalWindow>
+          <p class="mt-4 text-xs text-mute leading-relaxed">{method.note}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-6 rounded-2xl border border-primary/50 bg-primary-pale p-6 sm:p-7 reveal">
+      <h3 class="text-sm font-mono uppercase tracking-[0.12em] text-positive-deep font-bold mb-2">
+        {d.install.calloutTitle}
+      </h3>
+      <p class="text-body-sm text-ink/85 leading-relaxed max-w-4xl">
+        {d.install.calloutBody}
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · GUI & Configuration -->
+<section id="gui-config" class="py-16 sm:py-20 bg-tone-1">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <SectionHeader label={d.config.label} title={d.config.title} subtitle={d.config.subtitle}>
+      <div slot="counter">
+        <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-mute mb-2">{d.config.layersTitle}</div>
+        <ol class="kv-list">
+          {d.config.layers.map((layer) => (
+            <li class="layer-row">
+              <span class="font-mono text-xs text-positive-deep font-bold">{layer.num}</span>
+              <div>
+                <div class="text-sm font-bold text-ink">{layer.name}</div>
+                <div class="text-xs text-mute leading-snug mt-0.5">{layer.detail}</div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </SectionHeader>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-6 card-canvas border border-ink/10 p-6 sm:p-8 flex flex-col reveal">
+        <span class="eyebrow text-positive-deep">{d.config.guiEyebrow}</span>
+        <h3 class="mt-2 text-2xl font-extrabold text-ink tracking-tight">{d.config.guiTitle}</h3>
+        <p class="mt-3 text-body-sm text-body leading-relaxed">{d.config.guiBody}</p>
+
+        <div class="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+          {d.config.guiFields.map((row) => (
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+              <div>
+                <code class="text-xs font-mono font-semibold text-ink">{row.field}</code>
+                <span class="ml-2 text-[11px] text-mute">{row.control}</span>
+              </div>
+              <span class="text-xs font-mono text-positive-deep bg-primary-pale px-2.5 py-0.5 rounded-md w-fit">
+                {row.example}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <p class="mt-auto pt-5 text-xs text-mute leading-relaxed">{d.config.guiReloadNote}</p>
+      </div>
+
+      <div class="lg:col-span-6 flex flex-col gap-5 reveal">
+        <TerminalWindow title={d.config.cliTitle} class="flex-1">
+          <div class="px-5 py-5 space-y-3 text-[12px] leading-relaxed overflow-x-auto">
+            {d.config.cliCommands.map((item) => (
+              <div>
+                <div class="text-canvas-soft whitespace-pre">
+                  <span class="text-primary select-none mr-2">&gt;</span>{item.cmd}
+                </div>
+                <div class="text-canvas-soft/60 text-[11px] pl-4"># {item.comment}</div>
+              </div>
+            ))}
+          </div>
+        </TerminalWindow>
+
+        <div class="rounded-2xl border border-ink/12 bg-canvas p-5 sm:p-6">
+          <h3 class="text-sm font-extrabold text-ink mb-1.5">{d.config.patchWarningTitle}</h3>
+          <p class="text-body-sm text-body leading-relaxed">
+            {d.config.patchWarningBefore}<code class="font-mono text-xs text-ink bg-canvas-soft px-1.5 py-0.5 rounded border border-ink/10">{d.config.patchWarningPath}</code>{d.config.patchWarningAfter}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · Subagent Pinning (/router allow-workers) -->
+<section id="allow-workers" class="py-16 sm:py-20 bg-canvas">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <SectionHeader label={d.workers.label} title={d.workers.title} subtitle={d.workers.subtitle}>
+      <div slot="counter" class="space-y-2.5">
+        {d.workers.states.map((st) => (
+          <div class={`rounded-xl border px-4 py-3 ${st.active ? 'bg-primary-pale border-primary/60' : 'bg-canvas-soft border-ink/10'}`}>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-ink">{st.label}</span>
+              <span class={`text-[10px] font-mono uppercase tracking-[0.12em] px-2 py-0.5 rounded-pill ${st.active ? 'bg-deep text-primary' : 'bg-canvas text-mute border border-ink/10'}`}>
+                {st.badge}
+              </span>
+            </div>
+            <p class="mt-1 text-xs text-body leading-relaxed">{st.detail}</p>
+          </div>
+        ))}
+      </div>
+    </SectionHeader>
+
+    <p class="text-base sm:text-lg text-ink leading-relaxed max-w-3xl mb-8 reveal">
+      {d.workers.introBefore}<code class="font-mono text-sm bg-canvas-soft px-1.5 py-0.5 rounded border border-ink/10">{d.workers.introCode}</code>{d.workers.introAfter}
+    </p>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-5 flex flex-col reveal">
+        <TerminalWindow title={d.workers.cmdTitle} class="flex-1 flex flex-col">
+          <div class="px-5 py-5 space-y-5 flex-1">
+            {d.workers.cmdEntries.map((entry) => (
+              <div class="pb-4 border-b border-canvas-soft/10 last:border-b-0 last:pb-0">
+                <code class="text-[12.5px] font-mono text-primary block mb-1.5">{entry.cmd}</code>
+                <p class="font-sans text-xs text-canvas-soft/80 leading-relaxed">{entry.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div class="px-5 py-3.5 border-t border-canvas-soft/10 font-sans text-[11px] text-canvas-soft/68 leading-relaxed">
+            {d.workers.cmdFootnote}
+          </div>
+        </TerminalWindow>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 reveal">
+        {d.workers.points.map((pt) => (
+          <article class="card-sage border border-ink/10 p-6 flex flex-col">
+            <h3 class="text-base font-extrabold text-ink tracking-tight mb-2.5">{pt.title}</h3>
+            <p class="text-body-sm text-body leading-relaxed">{pt.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · Judge Modes & Decision-Model Timeout -->
+<section id="decision-timeout" class="py-16 sm:py-20 bg-tone-1">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <SectionHeader label={d.judge.label} title={d.judge.title} subtitle={d.judge.subtitle}>
+      <div slot="counter" class="grid grid-cols-3 gap-3 border-t border-ink pt-4">
+        {d.judge.metrics.map((m) => (
+          <div>
+            <div class="font-display font-extrabold text-lg sm:text-xl text-ink tracking-tight">{m.value}</div>
+            <div class="text-[11px] font-mono text-mute leading-snug mt-1">{m.label}</div>
+          </div>
+        ))}
+      </div>
+    </SectionHeader>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+      {d.judge.modes.map((mode, idx) => (
+        <article class={`rounded-2xl border p-6 flex flex-col h-full reveal ${mode.id === 'decision' ? 'border-primary/60 bg-primary-pale' : 'border-ink/10 bg-canvas'}`} data-delay={idx}>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-base font-extrabold text-ink">{mode.name}</h3>
+            <span class={`text-[10px] font-mono uppercase tracking-[0.12em] px-2 py-0.5 rounded-pill ${mode.id === 'decision' ? 'bg-ink text-primary' : 'bg-canvas-soft text-body'}`}>
+              {mode.badge}
+            </span>
+          </div>
+          <p class="text-body-sm text-body leading-relaxed mb-5">{mode.desc}</p>
+          <code class="mt-auto text-[11px] font-mono bg-ink text-primary px-3 py-2 rounded-lg overflow-x-auto">
+            {mode.config}
+          </code>
+        </article>
+      ))}
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
+      <div class="lg:col-span-7 card-canvas border border-ink/10 p-6 sm:p-8">
+        <h3 class="text-lg font-extrabold text-ink tracking-tight mb-3">{d.judge.timeoutTitle}</h3>
+        <div class="space-y-3.5 text-body-sm text-body leading-relaxed">
+          {d.judge.timeoutParagraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+        <dl class="mt-6 divide-y divide-ink/10 border-t border-ink/10">
+          {d.judge.guards.map((g) => (
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 items-baseline">
+              <dt class="sm:col-span-5 font-mono text-xs font-semibold text-ink">{g.key}</dt>
+              <dd class="sm:col-span-7">
+                <span class="font-mono text-xs text-positive-deep font-semibold">{g.value}</span>
+                <span class="block text-xs text-mute mt-0.5">{g.desc}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="lg:col-span-5 card-dark bg-ink text-canvas p-6 sm:p-8 flex flex-col">
+        <h3 class="text-base font-extrabold text-canvas tracking-tight mb-5">{d.judge.ladderTitle}</h3>
+        <ol class="space-y-5 flex-1">
+          {d.judge.ladder.map((rung) => (
+            <li class="flex items-start gap-3.5">
+              <span class="shrink-0 w-7 h-7 rounded-full bg-primary/15 border border-primary/35 text-primary font-mono text-xs font-bold flex items-center justify-center mt-0.5">
+                {rung.step}
+              </span>
+              <div>
+                <div class="text-sm font-bold text-canvas">{rung.name}</div>
+                <p class="mt-1 text-xs text-canvas-soft/78 leading-relaxed">{rung.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · Runtime Failover & Cache Awareness -->
+<section id="failover" class="py-16 sm:py-20 bg-canvas">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <SectionHeader label={d.failover.label} title={d.failover.title} subtitle={d.failover.subtitle}>
+      <dl slot="counter" class="kv-list">
+        {d.failover.counterSummary.map((row) => (
+          <div class="kv-row">
+            <dt class="kv-key">{row.key}</dt>
+            <dd class="kv-val">{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </SectionHeader>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 card-sage border border-ink/10 p-6 sm:p-8 reveal">
+        <h3 class="text-lg font-extrabold text-ink tracking-tight mb-2">{d.failover.backoffTitle}</h3>
+        <p class="text-body-sm text-body leading-relaxed mb-5">{d.failover.backoffDesc}</p>
+        <div class="scroll-fade-x">
+          <table class="w-full text-left border-collapse">
+            <tbody>
+              {d.failover.backoffRows.map((row) => (
+                <tr class="border-t border-ink/10">
+                  <th scope="row" class="py-3 pr-4 text-xs sm:text-sm font-bold text-ink align-top">{row.category}</th>
+                  <td class="py-3 pr-4 text-xs font-mono text-positive-deep whitespace-nowrap align-top">{row.start}</td>
+                  <td class="py-3 text-xs font-mono text-body align-top">{row.progression}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 pt-4 border-t border-ink/10 text-xs text-mute leading-relaxed">{d.failover.backoffFootnote}</p>
+      </div>
+
+      <div class="lg:col-span-5 card-sage border border-ink/10 p-6 sm:p-8 flex flex-col reveal">
+        <h3 class="text-lg font-extrabold text-ink tracking-tight mb-2">{d.failover.cacheTitle}</h3>
+        <p class="text-body-sm text-body leading-relaxed mb-5">{d.failover.cacheDesc}</p>
+        <ul class="space-y-3 text-body-sm text-ink/85">
+          {d.failover.cacheBullets.map((b) => (
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 mt-1 text-positive shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · Commands & 07 · Edition Differences -->
+<section id="commands" class="py-16 sm:py-20 bg-tone-1">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-16">
+    <div>
+      <SectionHeader label={d.commands.label} title={d.commands.title} subtitle={d.commands.subtitle} />
+      <div class="card-canvas border border-ink/10 p-5 sm:p-7 scroll-fade-x reveal">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-ink/15 text-[11px] font-mono uppercase tracking-[0.14em] text-mute">
+              <th class="py-2.5 pr-4 font-medium">{d.commands.colCommand}</th>
+              <th class="py-2.5 pr-4 font-medium">{d.commands.colScope}</th>
+              <th class="py-2.5 font-medium">{d.commands.colEffect}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {d.commands.rows.map((row) => (
+              <tr class="border-b border-ink/8 last:border-b-0">
+                <td class="py-3 pr-4 font-mono text-xs text-ink whitespace-nowrap align-top font-medium">{row.cmd}</td>
+                <td class="py-3 pr-4 font-mono text-[11px] text-positive-deep whitespace-nowrap align-top">{row.scope}</td>
+                <td class="py-3 text-body-sm text-body align-top">{row.effect}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="differences">
+      <SectionHeader label={d.diff.label} title={d.diff.title} subtitle={d.diff.subtitle} />
+      <div class="card-canvas border border-ink/10 p-5 sm:p-7 scroll-fade-x reveal">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-ink/15 text-[11px] font-mono uppercase tracking-[0.14em] text-mute">
+              <th class="py-2.5 pr-4 font-medium">{d.diff.colArea}</th>
+              <th class="py-2.5 pr-4 font-medium">{d.diff.colPi}</th>
+              <th class="py-2.5 font-medium">{d.diff.colDsh}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {d.diff.rows.map((row) => (
+              <tr class="border-b border-ink/8 last:border-b-0">
+                <th scope="row" class="py-3 pr-4 text-sm font-bold text-ink whitespace-nowrap align-top">{row.area}</th>
+                <td class="py-3 pr-4 text-body-sm text-body align-top">{row.pi}</td>
+                <td class="py-3 text-body-sm text-ink align-top">{row.dsh}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-16 sm:py-20 bg-canvas">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8">
+    <SectionHeader label={d.faq.label} title={d.faq.title} subtitle={d.faq.subtitle} counterNote={d.faq.counterNote}>
+      <div slot="counter" class="faq-count">
+        <span class="faq-count-num">{String(d.faq.items.length).padStart(2, '0')}</span>
+        <span class="faq-count-label">{d.faq.countLabel}</span>
+      </div>
+    </SectionHeader>
+
+    <div class="space-y-3">
+      {d.faq.items.map((item, idx) => (
+        <details class="group card-sage px-6 sm:px-7 py-5 sm:py-6 reveal" data-delay={idx} open={idx === 0}>
+          <summary class="flex items-start justify-between gap-4 cursor-pointer select-none list-none w-full min-w-0">
+            <h3 class="text-base sm:text-lg font-extrabold tracking-tight text-ink pr-2 flex-1 min-w-0">
+              {item.q}
+            </h3>
+            <span class="shrink-0 w-8 h-8 rounded-full bg-canvas border border-ink/10 flex items-center justify-center" aria-hidden="true">
+              <svg class="w-4 h-4 text-ink transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+            </span>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-ink/10">
+            <p class="text-body-md text-body leading-relaxed">{item.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <!-- Next-step CTA card -->
+    <div class="mt-14 card-dark bg-ink text-canvas p-8 sm:p-10 border border-ink/10 reveal">
+      <span class="text-[11px] font-mono uppercase tracking-[0.15em] text-primary">{d.nextStep.eyebrow}</span>
+      <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-canvas tracking-tight">{d.nextStep.title}</h2>
+      <p class="mt-3 text-body-sm text-canvas-soft/80 leading-relaxed max-w-2xl">{d.nextStep.desc}</p>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href={modelsHref} class="btn-primary">{d.nextStep.modelsCta}</a>
+        <a href={homeHref} class="px-5 py-3 rounded-xl border border-canvas-soft/25 text-sm font-semibold text-canvas hover:border-primary hover:text-primary transition-colors">
+          {d.nextStep.homeCta}
+        </a>
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-3 text-sm font-semibold text-canvas-soft/80 hover:text-primary transition-colors inline-flex items-center gap-1.5"
+        >
+          {d.nextStep.githubCta}
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kv-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--color-ink);
+  }
+  .kv-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+  }
+  .kv-key {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-mute);
+  }
+  .kv-val {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    text-align: right;
+  }
+  .layer-row {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    gap: 0.5rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+  }
+  .faq-count {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    border-top: 1px solid var(--color-ink);
+    padding-top: 0.875rem;
+  }
+  .faq-count-num {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--color-ink);
+  }
+  .faq-count-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-mute);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary {
+    list-style: none;
+  }
+</style>
