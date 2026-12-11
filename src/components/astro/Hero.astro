@@ -29,7 +29,7 @@ const t = getTranslations(locale);
       <!-- Left: headline + CTAs -->
       <div class="lg:col-span-7">
         <!-- Badge -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-pill bg-canvas border border-ink/10 mb-7 reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-pill bg-canvas border border-ink/10 mb-7">
           <span class="relative flex h-2 w-2">
             <span class="absolute inline-flex h-full w-full rounded-full bg-primary opacity-60" style="animation: pulse-soft 2.4s ease-in-out infinite"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
@@ -39,40 +39,40 @@ const t = getTranslations(locale);
           </span>
         </div>
 
-        <h1 class="font-display font-extrabold text-ink tracking-tight leading-[1.02] balance reveal" data-delay="1">
+        <h1 class="font-display font-extrabold text-ink tracking-tight leading-[1.02] balance">
           <span class="block text-[clamp(2.25rem,6.2vw,5rem)]">{t.hero.headline1}</span>
           <!-- Line 2 is the turn, not a fourth line: same voice, set back slightly
                so the pair reads as claim → close instead of a four-line block. -->
           <span class="block text-[clamp(1.75rem,4.6vw,3.6rem)] text-ink tracking-[-0.03em] mt-1">{t.hero.headline2}</span>
         </h1>
 
-        <p class="mt-5 font-mono text-sm sm:text-base text-ink/70 tracking-tight balance reveal" data-delay="2">
+        <p class="mt-5 font-mono text-sm sm:text-base text-ink/70 tracking-tight balance">
           {t.hero.subhead}
         </p>
 
         <!-- CTAs sit directly under the subhead: the action comes before the
              explanation, and on mobile this is what keeps the fold usable. -->
-        <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 reveal [&>a]:justify-center sm:[&>a]:justify-start [&>a]:w-full sm:[&>a]:w-auto" data-delay="3">
+        <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 [&>a]:justify-center sm:[&>a]:justify-start [&>a]:w-full sm:[&>a]:w-auto">
           <a href="#quick-start" class="btn-primary">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             {t.hero.ctaPrimary}
           </a>
-          <a href="https://github.com/green-dalii/pi-shift-router" target="_blank" rel="noopener noreferrer" class="btn-tertiary" aria-label={`${t.hero.ctaSecondary} — opens in a new tab`}>
+          <a href="https://github.com/green-dalii/pi-shift-router" target="_blank" rel="noopener noreferrer" class="btn-tertiary" aria-label={`${t.hero.ctaSecondary} — ${t.hero.newTabSuffix}`}>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 12 .5Z"/></svg>
             {t.hero.ctaSecondary}
           </a>
-          <a href="https://github.com/green-dalii/dsh-shift-router" target="_blank" rel="noopener noreferrer" class="btn-tertiary" aria-label={`${t.hero.ctaTertiary} — opens in a new tab`}>
+          <a href="https://github.com/green-dalii/dsh-shift-router" target="_blank" rel="noopener noreferrer" class="btn-tertiary" aria-label={`${t.hero.ctaTertiary} — ${t.hero.newTabSuffix}`}>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 12 .5Z"/></svg>
             {t.hero.ctaTertiary}
           </a>
         </div>
 
-        <p class="mt-7 text-base sm:text-lg text-body leading-relaxed max-w-xl pretty reveal" data-delay="4">
+        <p class="mt-7 text-base sm:text-lg text-body leading-relaxed max-w-xl pretty">
           {t.hero.subtitle}
         </p>
 
         <!-- Trust strip -->
-        <div class="mt-9 flex flex-wrap items-start gap-x-6 gap-y-3 reveal" data-delay="5">
+        <div class="mt-9 flex flex-wrap items-start gap-x-6 gap-y-3">
           {t.hero.trustStrip.map((item) => (
             <span class="inline-flex items-start gap-2 text-xs text-body">
               <svg class="w-3.5 h-3.5 mt-0.5 text-positive shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -86,7 +86,7 @@ const t = getTranslations(locale);
       </div>
 
       <!-- Right: terminal mockup -->
-      <div class="lg:col-span-5 lg:pt-16 reveal" data-delay="3">
+      <div class="lg:col-span-5 lg:pt-16">
         <TerminalWindow title={t.hero.terminal.title} class="shadow-2xl shadow-ink/20 ring-1 ring-white/5">
 
           <!-- Status panel -->
@@ -107,7 +107,7 @@ const t = getTranslations(locale);
               </div>
               <div class="flex items-center gap-1.5">
                 <span class="text-canvas-soft/70">{t.hero.terminal.statusTier}:</span>
-                <span class="hero-tier" data-demo-tier>{t.hero.terminal.statusTierValue}</span>
+                <span class="hero-tier" data-demo-tier data-smart-tier={t.hero.terminal.smartTierValue}>{t.hero.terminal.statusTierValue}</span>
               </div>
               <div class="flex items-center gap-1.5">
                 <span class="text-canvas-soft/70">{t.hero.terminal.statusModeLabel}:</span>
@@ -118,7 +118,7 @@ const t = getTranslations(locale);
             <div class="mt-3 grid grid-cols-2 gap-3 text-[11px] font-mono">
               <div class="flex flex-col gap-0.5">
                 <span class="text-canvas-soft/70 uppercase tracking-wider">{t.hero.terminal.judgeLabel}</span>
-                <span class="text-primary" data-demo-judge>{t.hero.terminal.judgeValue}</span>
+                <span class="text-primary" data-demo-judge data-judge-pending={t.hero.terminal.judgeValue} data-judge-done={t.hero.terminal.judgeDoneValue}>{t.hero.terminal.judgeValue}</span>
               </div>
               <div class="flex flex-col gap-0.5">
                 <span class="text-canvas-soft/70 uppercase tracking-wider">{t.hero.terminal.windowLabel}</span>
@@ -142,9 +142,9 @@ const t = getTranslations(locale);
     </div>
 
     <!-- Scroll hint -->
-    <div class="mt-10 sm:mt-14 flex justify-center reveal" data-delay="5">
+    <div class="mt-10 sm:mt-14 flex justify-center">
       <div class="flex flex-col items-center gap-2 opacity-50">
-        <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-ink/60">{t.hero.scrollHint || 'See how'}</span>
+        <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-ink/60">{t.hero.scrollHint}</span>
         <div class="w-px h-8 bg-gradient-to-b from-ink/40 to-transparent"></div>
       </div>
     </div>
@@ -173,12 +173,12 @@ const t = getTranslations(locale);
     color: var(--color-primary);
   }
 
-  .hero-log-line {
+  .hero-log.is-playing .hero-log-line {
     opacity: 0;
     transform: translateY(4px);
     transition: opacity 300ms ease-out, transform 300ms ease-out;
   }
-  .hero-log-line.is-on {
+  .hero-log.is-playing .hero-log-line.is-on {
     opacity: 1;
     transform: none;
   }
@@ -228,7 +228,9 @@ const t = getTranslations(locale);
     const fastModel = model?.dataset.fast ?? model?.textContent ?? '';
     const smartModel = 'Claude Opus';
     const fastTierLabel = tier?.textContent ?? 'fast';
-    const smartTierLabel = 'smart';
+    const smartTierLabel = tier?.dataset.smartTier ?? 'smart';
+    const judgePendingLabel = judge?.dataset.judgePending ?? '🧭 judging…';
+    const judgeDoneLabel = judge?.dataset.judgeDone ?? '✓ smart';
 
     let timers: number[] = [];
     const clear = () => {
@@ -238,20 +240,22 @@ const t = getTranslations(locale);
 
     const settle = () => {
       clear();
+      root.classList.remove('is-playing');
       lines.forEach((l) => l.classList.add('is-on'));
       tier?.classList.add('is-smart');
-      if (tier) tier.textContent = 'smart';
-      if (model) model.textContent = 'Claude Opus';
-      if (judge) judge.textContent = '✓ smart';
+      if (tier) tier.textContent = smartTierLabel;
+      if (model) model.textContent = smartModel;
+      if (judge) judge.textContent = judgeDoneLabel;
     };
 
     const play = () => {
       clear();
+      root.classList.add('is-playing');
       lines.forEach((l) => l.classList.remove('is-on'));
       tier?.classList.remove('is-smart');
       if (model) model.textContent = fastModel;
       if (tier) tier.textContent = fastTierLabel;
-      if (judge) judge.textContent = '🧭 judging…';
+      if (judge) judge.textContent = judgePendingLabel;
 
       beats.forEach((b) => {
         timers.push(
@@ -260,7 +264,7 @@ const t = getTranslations(locale);
             tier?.classList.toggle('is-smart', b.smart);
             if (tier) tier.textContent = b.smart ? smartTierLabel : fastTierLabel;
             if (model) model.textContent = b.smart ? smartModel : fastModel;
-            if (judge) judge.textContent = b.on >= 2 ? '✓ smart' : '🧭 judging…';
+            if (judge) judge.textContent = b.on >= 2 ? judgeDoneLabel : judgePendingLabel;
           }, b.at)
         );
       });

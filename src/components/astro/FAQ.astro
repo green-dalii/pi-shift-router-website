@@ -14,10 +14,10 @@ const t = getTranslations(locale);
   <div class="max-w-4xl mx-auto px-5 sm:px-8">
 
     <SectionHeader label={t.faq.label} title={t.faq.title} subtitle={t.faq.subtitle}
-      counterNote="Ordered the way a first-time reader asks them.">
+      counterNote={t.faq.counterNote}>
       <div slot="counter" class="faq-count">
         <span class="faq-count-num">{String(t.faq.items.length).padStart(2, '0')}</span>
-        <span class="faq-count-label">questions</span>
+        <span class="faq-count-label">{t.faq.countLabel}</span>
       </div>
     </SectionHeader>
 
@@ -59,17 +59,7 @@ const t = getTranslations(locale);
      it adds ~7px and makes the row overflow its own box. */
   summary::-webkit-details-marker { display: none; }
   summary { list-style: none; }
-  .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    animation: fade-slide 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  .reveal[data-delay="0"] { animation-delay: 0.05s; }
-  .reveal[data-delay="2"] { animation-delay: 0.18s; }
-  .reveal[data-delay="4"] { animation-delay: 0.32s; }
-  .reveal[data-delay="6"] { animation-delay: 0.46s; }
-  .reveal[data-delay="8"] { animation-delay: 0.6s; }
-  .reveal[data-delay="10"] { animation-delay: 0.74s; }
+
 
   details summary::-webkit-details-marker { display: none; }
 </style>

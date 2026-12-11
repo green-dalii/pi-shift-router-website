@@ -7,15 +7,25 @@ import icon from 'astro-icon';
 export default defineConfig({
   site: 'https://shiftrouter.greenerai.top',
   output: 'static',
+  trailingSlash: 'always',
   integrations: [
     icon(),
     sitemap({
       i18n: {
         defaultLocale: 'en',
-        locales: { en: 'en', zh: 'zh' },
+        locales: { en: 'en', zh: 'zh-CN' },
       },
       // /og/ is the source page for public/og-image.png, not a destination.
       filter: (page) => !page.includes('/og/') && !page.includes('/404'),
+      serialize(item) {
+        if (item.links && !item.links.some((link) => link.lang === 'x-default')) {
+          const enLink = item.links.find((link) => link.lang === 'en');
+          if (enLink) {
+            item.links.push({ lang: 'x-default', url: enLink.url });
+          }
+        }
+        return item;
+      },
     }),
   ],
   vite: {

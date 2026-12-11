@@ -10,17 +10,21 @@ export interface Translations {
     title: string;
     description: string;
     keywords: string;
+    ogImageAlt: string;
   };
   nav: {
     quickStart: string;
     howItWorks: string;
     useCases: string;
     models: string;
+    dsh: string;
     faq: string;
     github: string;
     languageLabel: string;
     enLabel: string;
     zhLabel: string;
+    homeAriaLabel: string;
+    openMenuLabel: string;
   };
   hero: {
     badge: string;
@@ -35,6 +39,8 @@ export interface Translations {
     ctaPrimary: string;
     ctaSecondary: string;
     ctaTertiary: string;
+    newTabSuffix: string;
+    scrollHint: string;
     /** Mock terminal panel copy — keep it concise. */
     terminal: {
       title: string;
@@ -43,10 +49,12 @@ export interface Translations {
       statusModel: string;
       statusTier: string;
       statusTierValue: string;
+      smartTierValue: string;
       statusMode: string;
       statusModeLabel: string;
       judgeLabel: string;
       judgeValue: string;
+      judgeDoneValue: string;
       windowLabel: string;
       windowValue: string;
       logLines: { time: string; text: string }[];
@@ -91,6 +99,9 @@ export interface Translations {
     label: string;
     title: string;
     subtitle: string;
+    decisionCaption: string;
+    compareHint: string;
+    compareAriaLabel: string;
     intro: string;
     valueProps: {
       title: string;
@@ -172,9 +183,13 @@ export interface Translations {
     cta: { label: string; href: string };
   };
   modelsPage: {
+    metaTitle: string;
+    metaDescription: string;
     label: string;
     title: string;
     intro: string;
+    tableSetup: string;
+    bestForLabel: string;
     patterns: {
       title: string;
       summary: string;
@@ -187,17 +202,22 @@ export interface Translations {
       note?: string;
       bestFor: string;
     }[];
-    note: string;
+    noteBeforeCode: string;
+    noteCode: string;
+    noteAfterCode: string;
   };
   faq: {
     label: string;
     title: string;
     subtitle: string;
+    countLabel: string;
+    counterNote: string;
     items: { q: string; a: string }[];
   };
   footer: {
     brand: string;
     tagline: string;
+    bottomTagline: string;
     copyrightParts: {
       prefix: string;
       author: { name: string; url: string };

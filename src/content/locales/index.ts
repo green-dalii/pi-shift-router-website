@@ -27,16 +27,31 @@ export function localePrefix(locale: string): string {
 }
 
 /**
+ * Return the canonical BCP 47 tag for a site locale (`lang`, `hreflang`, JSON-LD).
+ */
+export function localeBcp47(locale: Locale): string {
+  return locale === 'zh' ? 'zh-CN' : 'en';
+}
+
+/**
+ * Normalize an absolute route pathname so it always ends with a trailing slash,
+ * matching `trailingSlash: 'always'` in `astro.config.mjs`.
+ */
+export function withTrailingSlash(pathname: string): string {
+  const withLead = pathname.startsWith('/') ? pathname : `/${pathname}`;
+  return withLead.endsWith('/') ? withLead : `${withLead}/`;
+}
+
+/**
  * Swap the locale prefix on an absolute path.
- * Used by the language switcher to keep the user on the same page
- * when switching languages.
+ * Used by the language switcher and hreflang metadata to keep canonical
+ * trailing slashes consistent across both locales.
  */
 export function swapLocalePrefix(pathname: string, targetLocale: string): string {
   const trimmed = pathname.replace(/^\/(en|zh)(?=\/|$)/, '');
   const prefix = localePrefix(targetLocale);
-  // Ensure trailing slash for root homepages so the URL matches the route
   if (trimmed === '' || trimmed === '/') {
     return prefix === '' ? '/' : `${prefix}/`;
   }
-  return `${prefix}${trimmed}`;
+  return withTrailingSlash(`${prefix}${trimmed}`);
 }

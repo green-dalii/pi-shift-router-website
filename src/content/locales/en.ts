@@ -3,9 +3,10 @@ import type { Translations } from './types';
 export const en: Translations = {
   axis: { cheap: 'stays cheap', strong: 'goes strong' },
   meta: {
-    title: 'Shift Router — The right model for every message',
+    title: 'Shift Router — Model Router for pi-coding-agent & DeepSeek Harness',
     description:
-      'A model router for pi-coding-agent and DeepSeek Harness. A small judge reads each message and sends it to either a cheap fast model or a strong one, so the expensive model handles only what needs it. When a provider fails the next one takes over, and a big job gets planned by the strong model and split across cheap ones.',
+      'Route each turn to a cheap fast model or a frontier model by expected cost. Multi-provider failover, decision-model judge (Beta), and subagent orchestration.',
+    ogImageAlt: 'Shift Router — two-tier LLM model router for pi-coding-agent and DeepSeek Harness',
     keywords:
       'shift router, pi shift router, dsh shift router, model routing, llm router, ai coding, save tokens, reduce ai cost, fast smart tier, expected cost routing, gear presets, decision model judge, task orchestration, provider fallback, deepseek, openrouter, pi extension, deepseek harness',
   },
@@ -14,11 +15,14 @@ export const en: Translations = {
     howItWorks: 'How it works',
     useCases: 'Use cases',
     models: 'Models',
+    dsh: 'DeepSeek Harness',
     faq: 'FAQ',
     github: 'GitHub',
     languageLabel: 'Language',
     enLabel: 'English',
     zhLabel: '中文',
+    homeAriaLabel: 'Shift Router home',
+    openMenuLabel: 'Open menu',
   },
   hero: {
     badge: 'For pi-coding-agent and DeepSeek Harness',
@@ -30,6 +34,8 @@ export const en: Translations = {
     ctaPrimary: 'Get Started',
     ctaSecondary: 'pi-shift-router on GitHub',
     ctaTertiary: 'dsh-shift-router on GitHub',
+    newTabSuffix: 'opens in a new tab',
+    scrollHint: 'See how',
     terminal: {
       title: 'pi-shift-router — in pi',
       subtitle: 'status bar · toasts · auto',
@@ -37,10 +43,12 @@ export const en: Translations = {
       statusModel: 'deepseek-flash',
       statusTier: 'tier',
       statusTierValue: 'fast',
+      smartTierValue: 'smart',
       statusMode: 'auto',
       statusModeLabel: 'mode',
       judgeLabel: 'judge',
       judgeValue: '🧭 judging…',
+      judgeDoneValue: '✓ smart',
       windowLabel: 'gear',
       windowValue: 'default',
       logLines: [
@@ -79,7 +87,11 @@ export const en: Translations = {
         edition: 'for DeepSeek Harness',
         desc: 'Install as a plugin, then set it up in Settings or run /router config.',
         highlights: ['No dependencies of its own', 'GUI config card + live commands', '443 tests · credential-free e2e'],
-        links: [{ label: 'GitHub', href: 'https://github.com/green-dalii/dsh-shift-router' }],
+        links: [
+          { label: 'Setup guide', href: '/deepseek-harness/' },
+          { label: 'GitHub', href: 'https://github.com/green-dalii/dsh-shift-router' },
+          { label: 'npm', href: 'https://www.npmjs.com/package/dsh-shift-router' },
+        ],
       },
     ],
     note: 'They release separately, so the DeepSeek Harness version can lag a release.',
@@ -114,7 +126,7 @@ export const en: Translations = {
             ],
             link: {
               label: 'See recommended pairings',
-              href: '/models',
+              href: '/models/',
             },
           },
           {
@@ -153,6 +165,10 @@ export const en: Translations = {
               { label: 'The strong one', desc: 'a frontier model, for the work that matters' },
               { label: 'More than one', desc: 'put 2–3 in each list and they take over for each other when one gets rate-limited' },
             ],
+            link: {
+              label: 'Read the DeepSeek Harness guide',
+              href: '/deepseek-harness/',
+            },
           },
           {
             title: 'Watch it work',
@@ -172,6 +188,9 @@ export const en: Translations = {
     label: 'How it works',
     title: 'Most of your work does not need the strong model.',
     subtitle: 'A cheap model and a strong one can differ by 4× to 50×. So the strong one handles only what needs it.',
+    decisionCaption: 'At θ = 0.33, a one-in-three chance of needing Smart clears the bar.',
+    compareHint: 'drag',
+    compareAriaLabel: 'Fast / Smart — drag to compare',
     intro:
       'Simple work sent to the strong model wastes the price difference. Hard work left on the cheap one costs more: you send it again, you pay for the strong model anyway, and you lose an afternoon finding out. So the router leans expensive — roughly one message in three earns the strong model. Below that, it would rather change nothing than guess.',
     valueProps: [
@@ -217,7 +236,7 @@ export const en: Translations = {
     window: {
       label: 'The bar',
       title: 'One knob',
-      desc: 'R, default 3, which puts the bar at about one message in three. Turn it up to be stingier, down to be freer. Or take a preset: /router eco, /router default, /router sport.',
+      desc: 'R, default 3, which sets the threshold at θ ≈ 0.33. Turn it down to be stingier, up to lean stronger. Or take a preset: /router eco, /router default, /router sport.',
       code: 'economics: { reworkPenalty: 3, downgradeMemory: 2 }',
     },
     fallback: {
@@ -298,12 +317,16 @@ export const en: Translations = {
     ],
     cta: {
       label: 'See recommended model pairings',
-      href: '/models',
+      href: '/models/',
     },
   },
   modelsPage: {
+    metaTitle: 'Best Model Pairings for pi-coding-agent & DeepSeek Harness — Shift Router',
+    metaDescription: 'Choose Fast and Smart model pairs across coding plans, local quantized LLMs by VRAM, same-provider tiers, and multi-provider fallback chains.',
     label: 'Models',
     title: 'Choosing your two models',
+    tableSetup: 'Setup',
+    bestForLabel: 'Best for',
     intro: 'Two rules, and they hold on pi and DeepSeek Harness alike. For the cheap side, take the best value you have rather than the absolute cheapest — the judge runs on that model too, so its quality is part of what you are buying. For the strong side, stay on a frontier cloud model; running one locally is painful below about 80 GB of memory, and even at 96 GB a flat-fee plan usually wins. We list tier names — Flash, Luna, Haiku, K3 — instead of model IDs: IDs change with every release, tier names do not. After you install, run /model and see which one you have.',
     patterns: [
       {
@@ -368,12 +391,16 @@ export const en: Translations = {
         bestFor: 'The best model in each tier, whoever makes it.',
       },
     ],
-    note: 'One more requirement: the judge needs an endpoint that supports JSON mode. Any current Flash-class model does (Qwen 3.5+, Gemma 4, MiMo V2.x). A local judge adds roughly 0.5–2 s per turn. A good starting point is Fast locally, Smart in the cloud, and the judge on whichever Smart model you trust most for your kind of work. Model IDs and prices move every month — the upstream docs track them with `curl -s https://models.dev/api.json | jq`, and the full catalog lives at models.dev.',
+    noteBeforeCode: 'One more requirement: the judge needs an endpoint that supports JSON mode. Any current Flash-class model does (Qwen 3.5+, Gemma 4, MiMo V2.x). A local judge adds roughly 0.5–2 s per turn. A good starting point is Fast locally, Smart in the cloud, and the judge on whichever Smart model you trust most for your kind of work. Model IDs and prices move every month — the upstream docs track them with ',
+    noteCode: 'curl -s https://models.dev/api.json | jq',
+    noteAfterCode: ', and the full catalog lives at models.dev.',
   },
   faq: {
     label: 'FAQ',
     title: 'Questions, answered',
     subtitle: 'The short answers.',
+    countLabel: 'questions',
+    counterNote: 'Ordered the way a first-time reader asks them.',
     items: [
       {
         q: 'Is it safe to try?',
@@ -401,7 +428,7 @@ export const en: Translations = {
       },
       {
         q: 'Can I control it?',
-        a: 'Three ways. /router status shows the model in use, the last decision and why, which models are paused, and what each side spent against what the session would have cost on the strong model alone. One number sets how eager it is: R, default 3 — higher is stingier (R=2 for routine work, R=5 for architecture), or take a preset with /router eco, default or sport. To take over for one message, /route-force pins the tier or an exact model and /route-force auto clears it. /router off hands you the wheel for good.',
+        a: 'Three ways. /router status shows the model in use, the last decision and why, which models are paused, and what each side spent against what the session would have cost on the strong model alone. One number sets how eager it is: R, default 3 — lower is stingier, higher leans stronger (R=2 for routine work, R=5 for architecture), or take a preset with /router eco, default or sport. To take over for one message, /route-force pins the tier or an exact model and /route-force auto clears it. /router off hands you the wheel for good.',
       },
       {
         q: 'How is it different from the alternatives?',
@@ -416,6 +443,7 @@ export const en: Translations = {
   footer: {
     brand: 'Shift Router',
     tagline: 'MIT licensed. Read it, fork it, use it.',
+    bottomTagline: 'shift-router · one idea, two editions',
     copyrightParts: {
       prefix: 'Open source under MIT · Built by ',
       author: { name: 'green-dalii', url: 'https://github.com/green-dalii' },
@@ -427,6 +455,8 @@ export const en: Translations = {
         links: [
           { label: 'Quick Start', href: '#quick-start' },
           { label: 'How it works', href: '#how-it-works' },
+          { label: 'Model pairings', href: '/models/' },
+          { label: 'DeepSeek Harness', href: '/deepseek-harness/' },
           { label: 'FAQ', href: '#faq' },
         ],
       },
@@ -436,6 +466,7 @@ export const en: Translations = {
           { label: 'pi-shift-router (GitHub)', href: 'https://github.com/green-dalii/pi-shift-router' },
           { label: 'pi-shift-router (npm)', href: 'https://www.npmjs.com/package/pi-shift-router' },
           { label: 'dsh-shift-router (GitHub)', href: 'https://github.com/green-dalii/dsh-shift-router' },
+          { label: 'dsh-shift-router (npm)', href: 'https://www.npmjs.com/package/dsh-shift-router' },
           { label: 'Issues', href: 'https://github.com/green-dalii/pi-shift-router/issues' },
           { label: 'Discussions', href: 'https://github.com/green-dalii/pi-shift-router/discussions' },
         ],

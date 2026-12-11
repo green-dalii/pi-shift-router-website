@@ -2,40 +2,50 @@
 import '../index.css';
 import Header from '../components/astro/Header.astro';
 import Footer from '../components/astro/Footer.astro';
-import { getTranslations, swapLocalePrefix, type Locale } from '../content/locales';
+import { getTranslations, localeBcp47, swapLocalePrefix, withTrailingSlash, type Locale } from '../content/locales';
 
 interface Props {
   title: string;
   description?: string;
-  keywords?: string;
   locale?: Locale;
   /** Pathname of the current page (used by Header / Footer language switcher). */
   pathname?: string;
   /** Keep a page out of the index and out of the sitemap-facing metadata. */
   noindex?: boolean;
+  /** Emit FAQPage structured data only on pages that render the visible FAQ section. */
+  includeFaq?: boolean;
+  /** Optional page-specific FAQ entries matching visible content (defaults to home FAQ). */
+  faqItems?: ReadonlyArray<{ q: string; a: string }>;
+  /** Optional breadcrumb trail matching visible navigation on subpages. */
+  breadcrumbs?: ReadonlyArray<{ name: string; href: string }>;
 }
 
 const {
   title,
   description = '',
-  keywords = '',
   locale = 'en',
   pathname = '/',
   noindex = false,
+  includeFaq = false,
+  faqItems,
+  breadcrumbs,
 } = Astro.props;
 
 const t = getTranslations(locale);
 const siteUrl = Astro.site!;
-const canonical = new URL(pathname, siteUrl).href;
+const bcp47 = localeBcp47(locale);
+const normalizedPath = withTrailingSlash(pathname);
+const canonical = new URL(normalizedPath, siteUrl).href;
 
 // hreflang: both locales → same page
 const hreflangEntries = (['en', 'zh'] as const).map((code) => ({
-  code,
-  href: new URL(swapLocalePrefix(pathname, code), siteUrl).href,
+  code: localeBcp47(code),
+  href: new URL(swapLocalePrefix(normalizedPath, code), siteUrl).href,
 }));
 const xDefault = hreflangEntries.find((h) => h.code === 'en')?.href ?? siteUrl.href;
 
 const ogLocale = locale === 'zh' ? 'zh_CN' : 'en_US';
+const ogLocaleAlternate = locale === 'zh' ? 'en_US' : 'zh_CN';
 const ogImage = new URL('/og-image.png', siteUrl).href;
 
 // Resolved through Vite so the hashed asset path stays correct after a build.
@@ -44,67 +54,116 @@ import inter400Url from '@fontsource/inter/files/inter-latin-400-normal.woff2?ur
 const manrope800 = manrope800Url;
 const inter400 = inter400Url;
 
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'WebSite',
+    '@id': siteUrl.href + '#website',
+    name: t.footer.brand,
+    url: siteUrl.href,
+    description,
+    inLanguage: bcp47,
+    author: { '@id': siteUrl.href + '#author' },
+  },
+  {
+    '@type': 'Person',
+    '@id': siteUrl.href + '#author',
+    name: 'green-dalii',
+    url: 'https://github.com/green-dalii',
+    sameAs: [
+      'https://github.com/green-dalii',
+      'https://www.npmjs.com/~greenerdalii',
+      'https://greenerai.top',
+    ],
+  },
+  {
+    '@type': 'SoftwareApplication',
+    '@id': siteUrl.href + '#pi-shift-router',
+    name: 'pi-shift-router',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Cross-platform',
+    runtimePlatform: 'Node.js >= 24, pi-coding-agent',
+    programmingLanguage: 'TypeScript',
+    softwareVersion: '1.8.0',
+    author: { '@id': siteUrl.href + '#author' },
+    isPartOf: { '@id': siteUrl.href + '#website' },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    license: 'https://opensource.org/licenses/MIT',
+    description: t.family.products[0].desc,
+    url: 'https://github.com/green-dalii/pi-shift-router',
+    codeRepository: 'https://github.com/green-dalii/pi-shift-router',
+    downloadUrl: 'https://www.npmjs.com/package/pi-shift-router',
+  },
+  {
+    '@type': 'SoftwareApplication',
+    '@id': siteUrl.href + '#dsh-shift-router',
+    name: 'dsh-shift-router',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Cross-platform',
+    runtimePlatform: 'Node.js >= 22, DeepSeek Harness',
+    programmingLanguage: 'TypeScript',
+    softwareVersion: '0.7.5',
+    author: { '@id': siteUrl.href + '#author' },
+    isPartOf: { '@id': siteUrl.href + '#website' },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    license: 'https://opensource.org/licenses/MIT',
+    description: t.family.products[1].desc,
+    url: 'https://github.com/green-dalii/dsh-shift-router',
+    codeRepository: 'https://github.com/green-dalii/dsh-shift-router',
+    downloadUrl: 'https://www.npmjs.com/package/dsh-shift-router',
+  },
+];
+
+if (breadcrumbs && breadcrumbs.length > 0 && !noindex) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonical}#breadcrumb`,
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: new URL(withTrailingSlash(crumb.href), siteUrl).href,
+    })),
+  });
+}
+
+if (includeFaq && !noindex) {
+  const activeFaqItems = faqItems ?? t.faq.items;
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    inLanguage: bcp47,
+    mainEntity: activeFaqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': siteUrl.href + '#website',
-      name: t.footer.brand,
-      url: siteUrl.href,
-      description,
-      inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
-    },
-    {
-      '@type': 'SoftwareApplication',
-      '@id': siteUrl.href + '#software',
-      name: t.footer.brand,
-      applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'Cross-platform',
-      softwareVersion: '1.8.0',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      license: 'https://opensource.org/licenses/MIT',
-      description,
-      url: 'https://github.com/green-dalii/pi-shift-router',
-      codeRepository: 'https://github.com/green-dalii/pi-shift-router',
-      downloadUrl: 'https://www.npmjs.com/package/pi-shift-router',
-    },
-    /* Emitted for both locales, each declaring its own language: the ZH page
-       carries nine real FAQ entries and was shipping without any structured
-       data for them. `inLanguage` is what keeps the two entities distinct. */
-    {
-      '@type': 'FAQPage',
-      '@id': `${siteUrl.href}#faq-${locale}`,
-      inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
-      mainEntity: t.faq.items.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: { '@type': 'Answer', text: item.a },
-      })),
-    },
-  ],
+  '@graph': graph,
 };
 ---
 
 <!doctype html>
-<html lang={locale === 'zh' ? 'zh-CN' : 'en'} style="overflow-x: hidden;">
+<html lang={bcp47} style="overflow-x: hidden;">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={keywords} />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large'} />
     <meta name="theme-color" content="#9fe870" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <!-- LLM-readable product summary (GEO: picked up by AI crawlers) -->
     <!-- name: shift-router | type: software / npm package / pi-coding-agent extension + DeepSeek Harness plugin | license: MIT | language: TypeScript | runtime: Node.js >= 24 | dependencies: one host-provided (pi-tui) | npm: https://www.npmjs.com/package/pi-shift-router | repo: https://github.com/green-dalii/pi-shift-router (pi) / https://github.com/green-dalii/dsh-shift-router (DSH) | features: two-tier routing by expected cost (theta = 1/reworkPenalty), gear presets (eco/default/sport), pluggable judge (fast chain / dedicated judge chain / decision model such as Jev, Beta opt-in), judge availability ladder (never stall, never guess), LLM judge, multi-model fallback chains, exponential-backoff runtime failover (429/402/5xx + Codex usage-limit), cache-aware routing, task-level orchestration (Smart CTO delegates to Fast subagents, post-turn acceptance audit, per-worker cost ledger), TUI status dashboard, zero-config defaults | author: green-dalii -->
-    {hreflangEntries.map((h) => (
+    {!noindex && hreflangEntries.map((h) => (
       <link rel="alternate" hreflang={h.code} href={h.href} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    {!noindex && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     <link rel="alternate" type="text/markdown" title="LLMs.txt (GEO)" href="/llms.txt" />
 
     <!-- The hero paints in Manrope 800 and body in Inter 400: preload both so
@@ -117,26 +176,35 @@ const jsonLd = {
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={t.footer.brand} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
     <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlternate} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={t.meta.ogImageAlt} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+    <noscript>
+      <style>{'.reveal { opacity: 1 !important; transform: none !important; }'}</style>
+    </noscript>
+
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />}
   </head>
   <body class="bg-canvas-soft text-ink min-h-screen">
-    <Header locale={locale} pathname={pathname} />
+    <Header locale={locale} pathname={normalizedPath} />
     <main class="pt-16">
       <slot />
     </main>
-    <Footer locale={locale} pathname={pathname} />
+    <Footer locale={locale} pathname={normalizedPath} />
 
     <script>
       /* ── Magnetic CTA ───────────────────────────────────────────────────────
@@ -198,6 +266,17 @@ const jsonLd = {
         );
 
         all().forEach((el) => io.observe(el));
+
+        document.addEventListener('qs:panel-shown', (event) => {
+          const id = (event as CustomEvent<{ id?: string }>).detail?.id;
+          if (!id) return;
+          const panel = document.querySelector<HTMLElement>(`[data-qs-panel="${id}"]`);
+          if (!panel) return;
+          panel.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
+            show(el);
+            io.unobserve(el);
+          });
+        });
 
         /* Draw-in objects animate their geometry when they enter view, so the
            threshold is seen arriving rather than found already drawn.

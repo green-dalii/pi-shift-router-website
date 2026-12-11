@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DeepSeekHarnessPage from '../../components/astro/DeepSeekHarnessPage.astro';
+import { getDshTranslations } from '../../content/locales/dsh';
+
+const d = getDshTranslations('zh');
+---
+
+<BaseLayout
+  title={d.metaTitle}
+  description={d.metaDescription}
+  locale="zh"
+  pathname="/zh/deepseek-harness/"
+  includeFaq
+  faqItems={d.faq.items}
+  breadcrumbs={[
+    { name: d.breadcrumbHome, href: '/zh/' },
+    { name: d.breadcrumbCurrent, href: '/zh/deepseek-harness/' },
+  ]}
+>
+  <DeepSeekHarnessPage locale="zh" />
+</BaseLayout>
